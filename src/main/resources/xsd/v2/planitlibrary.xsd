@@ -148,6 +148,14 @@
 	</xs:simpleType>		
 	
 	<xs:simpleType name="srsname">	
+		<xs:annotation>
+			<xs:documentation>
+				Spatial reference system by its EPSG code, such as EPSG:4326 for WGS84 or EPSG:28356 for MGA zone 56.
+				Every coordinate is given easting or longitude first, then northing or latitude, whatever axis order the
+				EPSG registry defines for the code: in EPSG:4326, 150.512796 -34.900145 is longitude 150.51, latitude
+				-34.90
+			</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string">
 		</xs:restriction>
 	</xs:simpleType>

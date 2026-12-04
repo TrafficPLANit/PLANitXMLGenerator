@@ -77,7 +77,8 @@ public class XMLElementNetworkData
     protected XMLElementSites sites;
     /**
      * Spatial reference system of every geometry in the file, WGS84 (EPSG:4326) when left out. Data is
-     * 						put in this one system when the file is made, whatever system each source used
+     * 						put in this one system when the file is made, whatever system each source used. Coordinates are
+     * 						easting or longitude first whatever the code, see the srsname type
      * 
      */
     @XmlAttribute(name = "srsname")
@@ -231,7 +232,8 @@ public class XMLElementNetworkData
 
     /**
      * Spatial reference system of every geometry in the file, WGS84 (EPSG:4326) when left out. Data is
-     * 						put in this one system when the file is made, whatever system each source used
+     * 						put in this one system when the file is made, whatever system each source used. Coordinates are
+     * 						easting or longitude first whatever the code, see the srsname type
      * 
      * @return
      *     possible object is

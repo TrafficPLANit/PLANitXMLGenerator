@@ -270,7 +270,8 @@
 				<xs:annotation>
 					<xs:documentation>
 						Spatial reference system chosen for
-						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed
+						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed. Coordinates are easting or
+						longitude first whatever the code, see the srsname type
 					</xs:documentation>
 				</xs:annotation>
 			</xs:attribute>
@@ -312,7 +313,8 @@
 				<xs:annotation>
 					<xs:documentation>
 						Spatial reference system chosen for
-						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed
+						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed. Coordinates are easting or
+						longitude first whatever the code, see the srsname type
 					</xs:documentation>
 				</xs:annotation>
 			</xs:attribute>

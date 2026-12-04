@@ -72,7 +72,8 @@ public class XMLElementMacroscopicZoning
      * Spatial reference system used for this zoning. It can be different to the network it is used on
      * 				  but it is recommended to be the same. When different the gml elements in this xml
      * 	            are parsed according to the provided srs but will internally be converted into the "dominant"
-     * 				  project srs which is the one provided on the infrastructure element
+     * 				  project srs which is the one provided on the infrastructure element. Coordinates are easting or
+     * 	            longitude first whatever the code, see the srsname type
      * 
      */
     @XmlAttribute(name = "srsname", required = true)
@@ -160,7 +161,8 @@ public class XMLElementMacroscopicZoning
      * Spatial reference system used for this zoning. It can be different to the network it is used on
      * 				  but it is recommended to be the same. When different the gml elements in this xml
      * 	            are parsed according to the provided srs but will internally be converted into the "dominant"
-     * 				  project srs which is the one provided on the infrastructure element
+     * 				  project srs which is the one provided on the infrastructure element. Coordinates are easting or
+     * 	            longitude first whatever the code, see the srsname type
      * 
      * @return
      *     possible object is

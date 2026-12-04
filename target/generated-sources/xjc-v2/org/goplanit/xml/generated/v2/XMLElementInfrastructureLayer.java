@@ -110,7 +110,8 @@ public class XMLElementInfrastructureLayer
     protected String externalid;
     /**
      * Spatial reference system chosen for
-     * 						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed
+     * 						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed. Coordinates are easting or
+     * 						longitude first whatever the code, see the srsname type
      * 
      */
     @XmlAttribute(name = "srsname")
@@ -355,7 +356,8 @@ public class XMLElementInfrastructureLayer
 
     /**
      * Spatial reference system chosen for
-     * 						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed
+     * 						infrastructure, if absent WGS84, i.e., epsg:4326, is assumed. Coordinates are easting or
+     * 						longitude first whatever the code, see the srsname type
      * 
      * @return
      *     possible object is

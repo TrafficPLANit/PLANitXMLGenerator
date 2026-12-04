@@ -48,7 +48,8 @@
 				<xs:annotation>
 					<xs:documentation>
 						Spatial reference system of every geometry in the file, WGS84 (EPSG:4326) when left out. Data is
-						put in this one system when the file is made, whatever system each source used
+						put in this one system when the file is made, whatever system each source used. Coordinates are
+						easting or longitude first whatever the code, see the srsname type
 					</xs:documentation>
 				</xs:annotation>
 			</xs:attribute>
