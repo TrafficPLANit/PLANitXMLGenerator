@@ -38,9 +38,6 @@ Generated on: 2026.11.27 at 03:50:40 PM AEDT
     <bindings scd="tns:odrowmatrix" if-exists="true" auto-acknowledge="true">
       <class ref="org.goplanit.xml.generated.v2.XMLElementOdRowMatrix"/>
     </bindings>
-    <bindings scd="tns:timeperiods" if-exists="true" auto-acknowledge="true">
-      <class ref="org.goplanit.xml.generated.v2.Timeperiods"/>
-    </bindings>
     <bindings scd="tns:travellertypes" if-exists="true" auto-acknowledge="true">
       <class ref="org.goplanit.xml.generated.v2.XMLElementTravellerTypes"/>
     </bindings>

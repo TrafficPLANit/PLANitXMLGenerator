@@ -246,24 +246,6 @@
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="timeperiods" type="TimePeriodsContainerType">
-		<xs:complexType>
-			<xs:sequence>
-				<xs:element name="timeperiod" maxOccurs="unbounded">
-					<xs:complexType>
-						<xs:sequence>
-							<xs:element name="name" type="xs:string" minOccurs="0" maxOccurs="1" />
-							<xs:element ref="starttime" minOccurs="0" />
-							<xs:element ref="duration" />
-						</xs:sequence>
-						<xs:attribute name="id" type="xs:string" use="required" />
-						<xs:attribute name="externalid" type="xs:string" use="optional"/>
-					</xs:complexType>
-				</xs:element>
-			</xs:sequence>
-		</xs:complexType>
-	</xs:element>
-
 	<xs:element name="travellertypes">
 		<xs:complexType>
 			<xs:sequence>

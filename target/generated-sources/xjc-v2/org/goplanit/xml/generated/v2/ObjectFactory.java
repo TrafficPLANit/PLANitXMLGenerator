@@ -176,26 +176,6 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link Timeperiods }
-     * 
-     * @return
-     *     the new instance of {@link Timeperiods }
-     */
-    public Timeperiods createTimeperiods() {
-        return new Timeperiods();
-    }
-
-    /**
-     * Create an instance of {@link Timeperiod }
-     * 
-     * @return
-     *     the new instance of {@link Timeperiod }
-     */
-    public Timeperiod createTimeperiod() {
-        return new Timeperiod();
-    }
-
-    /**
      * Create an instance of {@link XMLElementTravellerTypes }
      * 
      * @return

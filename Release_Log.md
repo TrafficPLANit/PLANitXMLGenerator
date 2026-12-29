@@ -5,6 +5,7 @@ PLANitXMLGenerator release log.
 ## 0.5.0
 * #29 Support custom input properties (partially done; on links and nodes only currently)
 * #28 Support milliseconds as a time unit
+* [GENERAL] Removed the unused global timeperiods element from the v2 demands schema: it had both a type and an inline type, so validating tools could not load the schema
 
 ## 0.4.0
 
