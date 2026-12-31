@@ -1,8 +1,15 @@
 package org.goplanit.xml.mapstruct;
 
+import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.ObjectFactory;
 import org.mapstruct.factory.Mappers;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * Base mapping for the top level. Nested elements are mapped separately, as they would not be populated properly
@@ -10,6 +17,10 @@ import org.mapstruct.factory.Mappers;
  * <p>
  *   Awkward manual mapping is needed: the xsd defines a polymorphic base matrix with derived extensions, which
  *   MapStruct cannot handle out of the box.
+ * </p>
+ * <p>
+ *   v1 has no zone order. A v1 row matrix's columns followed its rows, so it gets a zone order from its rows' refs in
+ *   the order listed. Other v1 matrices give no zone order and are left without one.
  * </p>
  */
 @Mapper(uses = { OdCellByCellMatrixNestedElementsMapper.class,
@@ -60,13 +71,48 @@ public interface OdMatrixMapper {
   // --- Explicit 1:1 Subclass Mappings ---
   // Since field names match (o -> o, d -> d, values -> values), no @Mapping is needed.
   // MapStruct uses the 'uses' mappers to convert the items within these fields.
+  @Mapping(target = "zoneorder", ignore = true)
   org.goplanit.xml.generated.v2.XMLElementOdCellByCellMatrix map(
       org.goplanit.xml.generated.v1.XMLElementOdCellByCellMatrix source);
 
+  @Mapping(target = "zoneorder", ignore = true)
   org.goplanit.xml.generated.v2.XMLElementOdRawMatrix map(
       org.goplanit.xml.generated.v1.XMLElementOdRawMatrix source);
 
+  @Mapping(target = "zoneorder", ignore = true)
   org.goplanit.xml.generated.v2.XMLElementOdRowMatrix map(
       org.goplanit.xml.generated.v1.XMLElementOdRowMatrix source);
+
+  /** separators tried for a zone order, in order of preference, the first not used in any zone ref is chosen */
+  List<String> ZONE_ORDER_SEPARATORS = List.of(",", ";", " ", "|");
+
+  /**
+   * Give a v1 row matrix the zone order it was read with: its rows' refs in the order listed, as v1 row matrices' columns
+   * followed their rows. Left without one when a row has no ref.
+   *
+   * @param source v1 row matrix
+   * @param target v2 row matrix
+   */
+  @AfterMapping
+  default void addZoneOrderFromRows(
+      org.goplanit.xml.generated.v1.XMLElementOdRowMatrix source,
+      @MappingTarget org.goplanit.xml.generated.v2.XMLElementOdRowMatrix target) {
+    var refs = source.getOdrows().stream().map(org.goplanit.xml.generated.v1.Odrow::getRef)
+        .collect(Collectors.toList());
+    if (refs.isEmpty() || refs.stream().anyMatch(Objects::isNull)) {
+      return;
+    }
+    var separator = ZONE_ORDER_SEPARATORS.stream()
+        .filter(candidate -> refs.stream().noneMatch(ref -> ref.contains(candidate))).findFirst().orElse(null);
+    if (separator == null) {
+      return;
+    }
+    var zoneOrder = V2_FACTORY.createZoneOrderType();
+    zoneOrder.setValue(String.join(separator, refs));
+    if (!separator.equals(",")) {
+      zoneOrder.setSep(separator);
+    }
+    target.setZoneorder(zoneOrder);
+  }
 
 }
