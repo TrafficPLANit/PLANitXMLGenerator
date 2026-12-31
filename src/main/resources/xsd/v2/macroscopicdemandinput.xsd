@@ -113,6 +113,20 @@
 		<xs:attribute name="userclassref" type="userclassref" use="optional" />
 	</xs:complexType>
 
+	<xs:complexType name="ZoneOrderType">
+		<xs:annotation>
+			<xs:documentation>
+				The zones an OD matrix's values follow, as a list of zone XML ids separated by sep. Rows and columns
+				without a ref follow this order. Zones not listed have no demand in the matrix.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="sep" type="septype" use="optional" default=","/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+
 	<!-- full (element-by-element) or sparse matrix definition -->
 	<xs:element name="odcellbycellmatrix">
 		<xs:annotation>
@@ -120,14 +134,16 @@
 				This ODmatrix allows for cell-by-cell values and
 				takes up most space if each cell is provided. It is however possible
 				to skip zero cells or rows resulting in a simple sparse
-				format.
+				format. A zoneorder is needed when origin or destination elements
+				have no ref.
 			</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
 				<xs:extension base="odmatrix">
-					<xs:sequence maxOccurs="unbounded">
-						<xs:element name="o">
+					<xs:sequence>
+						<xs:element name="zoneorder" type="ZoneOrderType" minOccurs="0"/>
+						<xs:element name="o" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>Origin 'row'</xs:documentation>
 							</xs:annotation>
@@ -145,9 +161,9 @@
 															<xs:documentation>
 																Reference to the destination zone id
 																this cell relates to. When
-																absent all destinations must
-																be present in this matrix
-																row in an incremental order.
+																absent, the row has a destination
+																element for each zone of the
+																matrix's zoneorder, in that order.
 															</xs:documentation>
 														</xs:annotation>
 													</xs:attribute>
@@ -160,10 +176,9 @@
 									<xs:annotation>
 										<xs:documentation>
 											Reference to the origin zone id this row
-											relates to. When absent all
-											origins must be present in the
-											matrix in an incremental
-											order.
+											relates to. When absent, the matrix
+											has an origin element for each zone
+											of its zoneorder, in that order.
 										</xs:documentation>
 									</xs:annotation>
 								</xs:attribute>
@@ -180,13 +195,15 @@
 			<xs:documentation>
 				CSV like string of entire matrix (including zero
 				values) formatted based on os (origin separator) and ds (destination
-				separator) attribute configuration
+				separator) attribute configuration. Rows and columns follow the
+				zoneorder.
 			</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
 				<xs:extension base="odmatrix">
 					<xs:sequence>
+						<xs:element name="zoneorder" type="ZoneOrderType"/>
 						<xs:element name="values">
 							<xs:complexType>
 								<xs:simpleContent>
@@ -207,14 +224,16 @@
 		<xs:annotation>
 			<xs:documentation>
 				CSV like structure on a per row basis, allowing one
-				to leave out rows with zero values
+				to leave out rows with zero values. Each row has a value
+				for each zone of the zoneorder, in that order.
 			</xs:documentation>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:complexContent>
 				<xs:extension base="odmatrix">
-					<xs:sequence maxOccurs="unbounded">
-						<xs:element name="odrow">
+					<xs:sequence>
+						<xs:element name="zoneorder" type="ZoneOrderType"/>
+						<xs:element name="odrow" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>Single row in od-matrix</xs:documentation>
 							</xs:annotation>
@@ -224,14 +243,12 @@
 										<xs:attribute name="ref" type="xs:string" use="optional">
 											<xs:annotation>
 												<xs:documentation>
-													Reference to origin row, gaps in reference
-													indicate zero values rows
-													for all destinations. In case no
-													'ref' attribute is
-													provided, it should be absent on all rows
-													and we assume
-													that all origins are provided in incremental
-													order.
+													Reference to origin row, zones
+													without a row have no demand from
+													them. In case no 'ref' attribute is
+													provided, it should be absent on all
+													rows and the matrix has a row for each
+													zone of its zoneorder, in that order.
 												</xs:documentation>
 											</xs:annotation>
 										</xs:attribute>
