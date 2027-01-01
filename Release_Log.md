@@ -8,6 +8,7 @@ PLANitXMLGenerator release log.
 * #43 OD matrices in the v2 demands schema state their zone order with a <zoneorder sep=","> element: required on row and raw matrices, needed on cell-by-cell matrices whose elements have no ref
 * #43 A v1 row matrix mapped to v2 gets a <zoneorder> from its rows' refs in the order listed, as v1 row matrices' columns followed their rows
 * #44 A household's zoneref is required in the v2 discrete demands schema, as the PLANit reader and writer require it
+* #45 A person's schedule lists tours only in the v2 discrete demands schema: tripref is removed, as PLANit cannot read it; trips without a tour are planned (PLANitIO #62)
 * [GENERAL] Removed the unused global timeperiods element from the v2 demands schema: it had both a type and an inline type, so validating tools could not load the schema
 
 ## 0.4.0

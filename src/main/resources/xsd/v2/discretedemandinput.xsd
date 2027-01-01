@@ -117,8 +117,14 @@
 	<!-- PERSON SCHEDULE -->
 
 	<xs:complexType name="ActivityScheduleType">
-		<xs:choice minOccurs="0" maxOccurs="unbounded">
-			<xs:element name="tourref">
+		<xs:annotation>
+			<xs:documentation>
+				The tours of a person, in the order made. Trips that belong to no tour, listed in the schedule by a
+				tripref, are planned: https://github.com/TrafficPLANit/PLANitIO/issues/62
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="tourref" minOccurs="0" maxOccurs="unbounded">
 				<xs:complexType>
 					<xs:attribute name="ref" type="xs:string" use="required"/>
 					<xs:attribute name="descr" type="xs:string" use="optional">
@@ -138,17 +144,7 @@
 					</xs:attribute>
 				</xs:complexType>
 			</xs:element>
-			<xs:element name="tripref">
-				<xs:complexType>
-					<xs:attribute name="ref" type="xs:string" use="required"/>
-					<xs:attribute name="descr" type="xs:string" use="optional">
-						<xs:annotation>
-							<xs:documentation>Human readable description for schedule debugging.</xs:documentation>
-						</xs:annotation>
-					</xs:attribute>
-				</xs:complexType>
-			</xs:element>
-		</xs:choice>
+		</xs:sequence>
 		<xs:attribute name="init" type="xs:string" use="optional"/>
 	</xs:complexType>
 
