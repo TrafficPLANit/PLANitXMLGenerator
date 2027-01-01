@@ -190,8 +190,16 @@
 		<xs:attribute name="purp" type="xs:string" use="required"/>
 		<xs:attribute name="o" type="xs:string" use="required"/>
 		<xs:attribute name="d" type="xs:string" use="required"/>
-		<xs:attribute name="start_time" type="xs:time" use="optional"/>
-		<xs:attribute name="end_time" type="xs:time" use="optional"/>
+		<xs:attribute name="start_time" type="xs:time" use="required">
+			<xs:annotation>
+				<xs:documentation>Departure from the tour's origin. Its trips may take their start from it, not the reverse</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="end_time" type="xs:time" use="required">
+			<xs:annotation>
+				<xs:documentation>Return to the tour's origin, at the end of its last trip, which its trips cannot give as they only state their departure</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
 		<xs:attribute name="parentref" type="xs:string" use="optional"/>
 	</xs:complexType>
 
