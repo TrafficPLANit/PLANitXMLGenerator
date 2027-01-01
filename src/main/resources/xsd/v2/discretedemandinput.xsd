@@ -40,7 +40,11 @@
 		</xs:annotation>
 		<xs:attribute name="id" type="xs:string" use="required" />
 		<xs:attribute name="externalid" type="xs:string" use="optional" />
-		<xs:attribute name="zoneref" type="xs:string" use="optional"/>
+		<xs:attribute name="zoneref" type="xs:string" use="required">
+			<xs:annotation>
+				<xs:documentation>XML id of the OD zone the household lives in</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
 		<xs:attribute name="cars" type="NonNegativeIntType" use="optional">
 			<xs:annotation>
 				<xs:documentation>Number of cars available to the household. Omitted means not known.</xs:documentation>
